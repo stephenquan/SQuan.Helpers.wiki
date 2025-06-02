@@ -1,15 +1,15 @@
 # Introduction
 
-The `MauiHelpers.Mvvm` package is designed to supplement the [CommunityToolkit.Mvvm](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/) package with .NET MAUI-specific source-generators to simplify creating observable properties or bindable properties on .NET MAUI bindable objects.
+The `SQuan.Helpers.Maui.Mvvm` package is designed to supplement the [CommunityToolkit.Mvvm](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/) package with .NET MAUI-specific source-generators to simplify creating observable properties or bindable properties on .NET MAUI bindable objects.
 
 # Getting started
 
 To install the package from within Visual Studio:
 
- 1. In Solution Explorer, right-click on the project and select "Manage NuGet Packages". Search for "MauiHelpers.Mvvm" and install it.
+ 1. In Solution Explorer, right-click on the project and select "Manage NuGet Packages". Search for "SQuan.Helpers.Maui.Mvvm" and install it.
  2. Add a using or Imports directive to use the new APIs:
 ```c#
-using MauiHelpers.Mvvm;
+using SQuan.Helpers.Maui.Mvvm;
 ```
 
 # CardView Example
