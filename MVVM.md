@@ -1,0 +1,58 @@
+# Introduction
+
+The `MauiHelpers.Mvvm` package is designed to supplement the [CommunityToolkit.Mvvm](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/) package with .NET MAUI-specific source-generators to simplify creating observable properties or bindable properties on .NET MAUI bindable objects.
+
+# Getting started
+
+To install the package from within Visual Studio:
+
+ 1. In Solution Explorer, right-click on the project and select "Manage NuGet Packages". Search for "MauiHelpers.Mvvm" and install it.
+ 2. Add a using or Imports directive to use the new APIs:
+```c#
+using MauiHelpers.Mvvm;
+```
+
+# CardView Example
+
+You can use `[BindableProperty]` to reduce the code needed to extend `ContentView` to create a custom control. The following example shows the `CardTitle` bindable property in the code-behind file to the `CardView` class:
+
+```c#
+public partial class CardView : ContentView
+{
+    [BindableProperty] public partial string CardTitle { get; set; } = string.Empty;
+    // ...
+
+    public CardView()
+    {
+        InitializeComponent();
+    }
+}
+```
+
+# Count Example
+
+You can use `[ObservableProperty]` to reduce the code needed to add properties to a `ContentPage`. The following example turns `Count` into an observable property in the code-behind file of the `MainPage` class:
+
+```c#
+public partial class MainPage : ContentPage
+{
+    [ObservableProperty] public partial int Count { get; set; } = 0;
+
+    public MainPage()
+    {
+        InitializeComponent();
+        CounterBtn.SetBinding(
+            Button.TextProperty,
+            static (MainPage ctx) => ctx.Count,
+            BindingMode.OneWay,
+            source: this,
+            stringFormat: "Clicked {0} times");
+    }
+
+    void OnCounterClicked(object sender, EventArgs e)
+    {
+        Count++;
+        SemanticScreenReader.Announce(CounterBtn.Text);
+    }
+}
+```
