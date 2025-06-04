@@ -1,6 +1,6 @@
 # Introduction
 
-<img src="https://github.com/user-attachments/assets/d23211c4-5a0b-4a74-a82b-66e6ecb550c0" height="400" />
+<img src="https://github.com/user-attachments/assets/d23211c4-5a0b-4a74-a82b-66e6ecb550c0" width="80%" />
 
 
 The `SQuan.Helpers.Maui.Mvvm` package is designed to supplement the [CommunityToolkit.Mvvm](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/) package with .NET MAUI-specific source-generators to simplify creating observable properties or bindable properties on .NET MAUI bindable objects.
