@@ -71,11 +71,60 @@ public partial class MainPage : ContentPage
 # Attributes
 
 ## BindableProperty
+
+Adds bindable properties to a bindable object.
+
+```c#
+[BindableProperty]
+public partial string CardTitle { get; set; } = string.Empty;
+```
+
 ## ObservableProperty
+
+Adds observable properties to a bindable object with OnPropertyChanged() notifications.
+
+```c#
+[ObservableProperty]
+public partial int Count { get; set; } = 0;
+```
+
 ## NotifyPropertyChangedFor
+
+Makes additional calls to a bindable object's OnPropertyChanged() method.
+
+```c#
+public partial class MainPage
+{
+    [ObservableProperty, NotifyPropertyChangedFor("FullName")] public partial string FirstName { get; set; } = string.Empty;
+    [ObservableProperty, NotifyPropertyChangedFor("FullName")] public partial string LastName { get; set; } = string.Empty;
+    public string FullName => $"{FirstName} {LastName}";
+}
+```
+
 ## NotifyPropertyChangingFor
+
+Makes additional calls to a bindable object's OnPropertyChanging() method.
 
 # Events
 
-partial On{PropertyName}Changing({PropertyType} value);
-partial On{PropertyName}Changing({PropertyType} oldValue, {PropertyType} newValue);
+For generated observable properties and bindable properties, additional partial methods may be implemented.
+
+```c#
+partial void On{PropertyName}Changing({PropertyType} value);
+partial void On{PropertyName}Changing({PropertyType} oldValue, {PropertyType} newValue);
+partial void On{PropertyName}Changed({PropertyType} value);
+partial void On{PropertyName}Changed({PropertyType} oldValue, {PropertyType} newValue);
+```
+
+For example:
+
+public partial class MainPage
+{
+    [ObservableProperty] public int Count { get; internal set; } = 0;
+
+    public void OnCountChanged(int oldValue, int newValue)
+    {
+        Trace.WriteLine($"Count changed from {oldValue} to {newValue}");
+    }
+}
+```
