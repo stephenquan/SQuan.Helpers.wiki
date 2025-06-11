@@ -21,7 +21,9 @@ using SQuan.Helpers.Maui.Mvvm;
 </PropertyGroup>
 ```
 
-# CardView Example
+# Examples
+
+## CardView Example
 
 You can use `[BindableProperty]` to reduce the code needed to extend `ContentView` to create a custom control. The following example shows the `CardTitle` bindable property in the code-behind file to the `CardView` class:
 
@@ -38,7 +40,7 @@ public partial class CardView : ContentView
 }
 ```
 
-# Count Example
+## Count Example
 
 You can use `[ObservableProperty]` to reduce the code needed to add properties to a `ContentPage`. The following example turns `Count` into an observable property in the code-behind file of the `MainPage` class:
 
@@ -65,3 +67,15 @@ public partial class MainPage : ContentPage
     }
 }
 ```
+
+# Attributes
+
+## BindableProperty
+## ObservableProperty
+## NotifyPropertyChangedFor
+## NotifyPropertyChangingFor
+
+# Events
+
+partial On{PropertyName}Changing({PropertyType} value);
+partial On{PropertyName}Changing({PropertyType} oldValue, {PropertyType} newValue);
