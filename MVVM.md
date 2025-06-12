@@ -75,8 +75,7 @@ public partial class MainPage : ContentPage
 Adds bindable properties to a bindable object.
 
 ```c#
-[BindableProperty]
-public partial string CardTitle { get; set; } = string.Empty;
+[BindableProperty] public partial string CardTitle { get; set; } = string.Empty;
 ```
 
 ## ObservableProperty
@@ -84,8 +83,7 @@ public partial string CardTitle { get; set; } = string.Empty;
 Adds observable properties to a bindable object with OnPropertyChanged() notifications.
 
 ```c#
-[ObservableProperty]
-public partial int Count { get; set; } = 0;
+[ObservableProperty] public partial int Count { get; set; } = 0;
 ```
 
 ## NotifyPropertyChangedFor
