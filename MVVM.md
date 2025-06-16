@@ -116,6 +116,7 @@ partial void On{PropertyName}Changed({PropertyType} oldValue, {PropertyType} new
 
 For example:
 
+```c#
 public partial class MainPage
 {
     [ObservableProperty] public int Count { get; internal set; } = 0;
