@@ -1,1 +1,59 @@
-T.B.A.
+# Introduction
+
+The [SQuan.Helpers.SQLiteSpatial](https://www.nuget.org/packages/SQuan.Helpers.SQLiteSpatial) package combines [sqlite-net-pcl](https://www.nuget.org/packages/sqlite-net-pcl) with [NetTopologySuite](https://www.nuget.org/packages/NetTopologySuite) to enable SQLite spatial support in .NET applications.
+
+It works by storing geometry in your SQLite tables in text columns by using WKT [Well-Known Text](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry). The spatial functions are loosely inspired by [PostGIS Spatial Functions](https://postgis.net/docs/manual-1.5/ch08.html).
+
+# Namespace
+
+```c#
+using SQuan.Helper.SQLiteSpatial;
+```
+
+# Example
+
+```c#
+SQLiteSpatialConnection db = new(":memory:");
+double area_50_units = db.ExecuteScalar<double>("SELECT ST_Area('POLYGON((10 10,20 10,20 20,10 10))')");
+string? centroid_at_16_13 = db.ExecuteScalar<string>("SELECT ST_Centroid('POLYGON((10 10,20 10,20 20,10 10))')");
+string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)', 5)");
+```
+
+# Functions
+
+ - ST_Area(wkt) => double
+ - ST_Boundary(wkt) => wkt
+ - ST_Buffer(wkt, double) => wkt
+ - ST_Centroid(wkt) => wkt
+ - ST_Contains(wkt, wkt) => int (1 = true, 0 = false)
+ - ST_ConvexHull(wkt) => wkt
+ - ST_CoveredBy(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_Covers(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_Crosses(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_Difference(wkt, wkt) => wkt
+ - ST_Disjoint(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_Distance(wkt, wkt) => double
+ - ST_Equals(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_EqualsExact(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_EqualsNormalized(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_EqualsTopologically(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_Envelope(wkt) => wkt
+ - ST_GeometryType(wkt) => string
+ - ST_InteriorPoint(wkt) => wkt
+ - ST_Intersection(wkt, wkt) => wkt
+ - ST_Intersects(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_IsEmpty(wkt) => int(1 = true, 0 = false)
+ - ST_IsRectangle(wkt) => int(1 = true, 0 = false)
+ - ST_IsSimple(wkt) => int(1 = true, 0 = false)
+ - ST_IsValid(wkt) => int(1 = true, 0 = false)
+ - ST_Length(wkt) => double
+ - ST_Point(x,y) => point_wkt
+ - ST_Reverse(wkt) => wkt
+ - ST_SetSRID(wkt, int) => wkt
+ - ST_SRID(wkt) => int
+ - ST_SymmetricDifference(wkt, wkt) => wkt
+ - ST_Touches(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_Union(wkt, wkt) => wkt
+ - ST_Within(wkt, wkt) => int(1 = true, 0 = false)
+ - ST_X(wkt) => double
+ - ST_Y(wkt) => double
