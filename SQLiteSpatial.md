@@ -57,3 +57,13 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - ST_Within(wkt, wkt) => int(1 = true, 0 = false)
  - ST_X(wkt) => double
  - ST_Y(wkt) => double
+
+Experimental Spatial Index functions
+
+ - SP_S(wkt) => double
+ - SP_X(wkt) => double
+ - SP_XMin(wkt) => double
+ - SP_XMax(wkt) => double
+ - SP_Y(wkt) => double
+ - SP_YMin(wkt) => double
+ - SP_YMax(wkt) => double
