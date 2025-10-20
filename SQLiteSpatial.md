@@ -84,9 +84,7 @@ Coordinates define the outer ring and optionally inner rings (holes).
 
 Description
 
-Calculates the area of a polygon from its Well-Known Text (WKT) representation.
-The input must be a valid WKT string in POLYGON format.
-Returns the area in square units based on the coordinate system of the polygon.
+Calculates the area of a polygon geometry provided in Well-Known Text (WKT) format. If the input is null or invalid, the method returns null. The area is computed assuming planar geometry and is expressed in the same units as the coordinate system of the input.
 
 ## ST_Boundary
 
