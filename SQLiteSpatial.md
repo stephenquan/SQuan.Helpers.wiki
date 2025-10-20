@@ -36,8 +36,8 @@ public partial class UsaCities
 SQLiteSpatialConnection db = new(":memory:");
 string schema = """
 CREATE TABLE UsaCities (Id INTEGER PRIMARY KEY, Name TEXT, Color TEXT, Geometry TEXT;
-INSERT INTO UsaCities (Name, Color, Geometry) VALUES ('Los Angeles,CA', '#08102c', 'POINT(-118.2437 34.0522);
-INSERT INTO UsaCities (Name, Color, Geometry) VALUES ('New York,NY', '#65a1d3', 'POINT(-74.006 40.7128);
+INSERT INTO UsaCities (Name, Color, Geometry) VALUES ('Los Angeles,CA', '#08102c', 'POINT(-118.2437 34.0522)');
+INSERT INTO UsaCities (Name, Color, Geometry) VALUES ('New York,NY', '#65a1d3', 'POINT(-74.006 40.7128)');
 CREATE VIRTUAL TABLE UsaCities_rtree USING rtree(Id, MinX, MaxX, MinY, MaxY);
 INSERT INTO UsaCities_rtree SELECT Id, ST_MinX(geometry), ST_MaxX(geometry), ST_MinY(geometry), ST_MaxY(geometry) FROM UsaCities;
 """;
