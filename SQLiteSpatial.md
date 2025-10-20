@@ -28,9 +28,9 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - INTEGER [ST_Contains](#st_contains)(TEXT wkt, TEXT other_wkt)
  - TEXT [ST_ConvexHull](#st_convexhull)(TEXT wkt)
  - INTEGER [ST_CoveredBy](#st_coveredby)(TEXT wkt, TEXT other_wkt)
- - ST_Covers(wkt, wkt) => int(1 = true, 0 = false)
- - ST_Crosses(wkt, wkt) => int(1 = true, 0 = false)
- - ST_Difference(wkt, wkt) => wkt
+ - INTEGER [ST_Covers](#st_covers)(TEXT wkt, TEXT other_wkt)
+ - INTEGER [ST_Crosses](#st_crosses)(TEXT wkt, TEXT other_wkt)
+ - TEXT [ST_Difference](#st_difference)(TEXT wkt, TEXT other_wkt)
  - ST_Disjoint(wkt, wkt) => int(1 = true, 0 = false)
  - ST_Distance(wkt, wkt) => double
  - ST_Equals(wkt, wkt) => int(1 = true, 0 = false)
@@ -228,3 +228,81 @@ Well-Known Text (WKT) representation of a secondary geometry.
 Description
 
 Determines whether one geometry is spatially covered by another, based on their Well-Known Text (WKT) representations. A geometry is considered "covered by" another if every point of the first geometry lies within or on the boundary of the second geometry. The method returns 1 (true) if the first geometry is covered by the second, and 0 (false) otherwise.
+
+## ST_Covers
+
+Synopsis
+
+```sql
+INTEGER ST_Covers(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether one geometry spatially covers another, based on their Well-Known Text (WKT) representations. A geometry covers another if every point of the second geometry lies within or on the boundary of the first. The method returns 1 (true) if the first geometry covers the second, and 0 (false) otherwise.
+
+## ST_Crosses
+
+Synopsis
+
+```sql
+INTEGER ST_Crosses(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether two geometries cross each other, based on their Well-Known Text (WKT) representations. Two geometries cross if they share some but not all interior points, and the result of their intersection has a lower dimension than the maximum of the input geometries. The method returns 1 (true) if the first geometry crosses the second, and 0 (false) otherwise.
+
+## ST_Difference
+
+Synopsis
+
+```sql
+TEXT ST_Difference(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Computes the geometric difference between two geometries provided in Well-Known Text (WKT) format. The result is a new geometry representing the portion of the first geometry (wkt) that does not intersect with the second geometry (other_wkt).
