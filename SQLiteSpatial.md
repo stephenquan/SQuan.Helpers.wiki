@@ -185,7 +185,7 @@ This is an internal function for applying spatial extensions to the given SQLite
  - REAL [ST_Width](#st_width)(TEXT wkt)
  - INTEGER [ST_Within](#st_within)(TEXT wkt, TEXT other_wkt)
  - REAL [ST_X](#st_x)(TEXT wkt)
- - REAL [ST_Y]($st_y)(wkt)
+ - REAL [ST_Y]($st_y)(TEXT wkt)
 
 ## ST_Area
 
