@@ -31,8 +31,8 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - INTEGER [ST_Covers](#st_covers)(TEXT wkt, TEXT other_wkt)
  - INTEGER [ST_Crosses](#st_crosses)(TEXT wkt, TEXT other_wkt)
  - TEXT [ST_Difference](#st_difference)(TEXT wkt, TEXT other_wkt)
- - ST_Disjoint(wkt, wkt) => int(1 = true, 0 = false)
- - ST_Distance(wkt, wkt) => double
+ - INTEGER [ST_Disjoint](#st_disjoint)(TEXT wkt, other_wkt)
+ - REAL [ST_Distance](#st_distance)(TEXT wkt, TEXT other_wkt)
  - ST_Equals(wkt, wkt) => int(1 = true, 0 = false)
  - ST_EqualsExact(wkt, wkt) => int(1 = true, 0 = false)
  - ST_EqualsNormalized(wkt, wkt) => int(1 = true, 0 = false)
@@ -306,3 +306,55 @@ Well-Known Text (WKT) representation of a secondary geometry.
 Description
 
 Computes the geometric difference between two geometries provided in Well-Known Text (WKT) format. The result is a new geometry representing the portion of the first geometry (wkt) that does not intersect with the second geometry (other_wkt).
+
+## ST_Disjoint
+
+Synopsis
+
+```sql
+INTEGER ST_Disjoint(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether two geometries are spatially disjoint, based on their Well-Known Text (WKT) representations. Two geometries are disjoint if they do not share any points - meaning their intersection is empty. The method returns 1 (true) if the two geometries are disjoint, and 0 (false) otherwise.
+
+## ST_Distance
+
+Synopsis
+
+```sql
+REAL ST_Distance(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Calculates the shortest distance between two geometries provided in Well-Known Text (WKT) format. The result is a non-negative value representing the minimum distance between any two points from the input geometries. If either input is null or invalid, the method returns null.
