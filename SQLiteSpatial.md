@@ -54,8 +54,8 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - TEXT [ST_SymmetricDifference](#st_symmetricdifference)(TEXT wkt, TEXT other_wkt)
  - INTEGER [ST_Touches](#st_touches)(TEXT wkt, TEXT other_wkt)
  - TEXT [ST_Union](#st_union)(TEXT wkt, TEXT other_wkt)
- - ST_Width(wkt) => double
- - ST_Within(wkt, wkt) => int(1 = true, 0 = false)
+ - REAL [ST_Width](#st_width)(TEXT wkt)
+ - INTEGER [ST_Within](#st_within)(TEXT wkt, TEXT other_wkt)
  - ST_X(wkt) => double
  - ST_XMin(wkt) => double
  - ST_XMax(wkt) => double
@@ -874,3 +874,49 @@ Well-Known Text (WKT) representation of a secondary geometry.
 Description
 
 Computes the spatial union of two geometries provided in Well-Known Text (WKT) format. The union operation returns a geometry that represents all points from both input geometries, merging overlapping areas and combining disjoint parts into a single result.
+
+## ST_Width
+
+Synopsis
+
+```sql
+ST_Width(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Calculates the width of the minimum bounding rectangle (MBR), also known as the envelope, for a given geometry in Well-Known Text (WKT) format. The width is the difference between the maximum and minimum X-coordinates of the geometry's envelope.
+
+## ST_Within
+
+Synopsis
+
+```sql
+INTEGER ST_Within(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether the first geometry is completely contained within the second geometry, based on their Well-Known Text (WKT) representations. This method returns 1 (true) if every point of the first geometry lies inside the second geometry, including its boundary, and 0 (false) otherwise.
