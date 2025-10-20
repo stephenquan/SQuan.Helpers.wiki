@@ -39,6 +39,7 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - ST_EqualsTopologically(wkt, wkt) => int(1 = true, 0 = false)
  - ST_Envelope(wkt) => wkt
  - ST_GeometryType(wkt) => string
+ - ST_Height(wkt) => double
  - ST_InteriorPoint(wkt) => wkt
  - ST_Intersection(wkt, wkt) => wkt
  - ST_Intersects(wkt, wkt) => int(1 = true, 0 = false)
@@ -54,17 +55,15 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - ST_SymmetricDifference(wkt, wkt) => wkt
  - ST_Touches(wkt, wkt) => int(1 = true, 0 = false)
  - ST_Union(wkt, wkt) => wkt
+ - ST_Width(wkt) => double
  - ST_Within(wkt, wkt) => int(1 = true, 0 = false)
  - ST_X(wkt) => double
+ - ST_XMin(wkt) => double
+ - ST_XMax(wkt) => double
  - ST_Y(wkt) => double
+ - ST_YMin(wkt) => double
+ - ST_YMax(wkt) => double
 
-Experimental Spatial Index functions
+## ST_Area(polygon_wkt) => double
 
- - SP_Height(wkt) => double
- - SP_Width(wkt) => double
- - SP_X(wkt) => double
- - SP_XMin(wkt) => double
- - SP_XMax(wkt) => double
- - SP_Y(wkt) => double
- - SP_YMin(wkt) => double
- - SP_YMax(wkt) => double
+Returns the area of a polygonal geometry.
