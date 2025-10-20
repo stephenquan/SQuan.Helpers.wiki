@@ -22,7 +22,7 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
 # Functions
 
  - [double ST_Area(polygon_wkt)](#st_area)
- - ST_Boundary(wkt) => wkt
+ - [wkt ST_Boundary(wkt)](#st_boundary)
  - ST_Buffer(wkt, double) => wkt
  - ST_Centroid(wkt) => wkt
  - ST_Contains(wkt, wkt) => int (1 = true, 0 = false)
@@ -85,3 +85,21 @@ Description
 Calculates the area of a polygon from its Well-Known Text (WKT) representation.
 The input must be a valid WKT string in POLYGON format.
 Returns the area in square units based on the coordinate system of the polygon.
+
+## ST_Boundary
+
+Synopsis
+
+```sql
+wkt ST_Boundary(wkt)
+```
+
+Parameters
+
+`wkt` `TEXT`
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the boundary, or an empty geometry of appropriate dimension if this Geometry is empty.
