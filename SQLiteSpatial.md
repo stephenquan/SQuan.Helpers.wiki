@@ -26,7 +26,7 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - TEXT [ST_Buffer](#st_buffer)(TEXT wkt, REAL distance)
  - TEXT [ST_Centroid](#st_centroid)(TEXT wkt)
  - INTEGER [ST_Contains](#st_contains)(TEXT wkt, TEXT other_wkt)
- - ST_ConvexHull(wkt) => wkt
+ - TEXT [ST_ConvexHull](#st_convexhull)(TEXT wkt)
  - ST_CoveredBy(wkt, wkt) => int(1 = true, 0 = false)
  - ST_Covers(wkt, wkt) => int(1 = true, 0 = false)
  - ST_Crosses(wkt, wkt) => int(1 = true, 0 = false)
@@ -183,3 +183,23 @@ Well-Known Text (WKT) representation of a secondary geometry.
 Description
 
 Determines whether one geometry contains another, based on their Well-Known Text (WKT) representations. The method returns 1 (true) if the first geometry completely contains the second, and 0 (false) otherwise.
+
+## ST_ConvexHull
+
+Synopsis
+
+```sql
+TEXT ST_ConvexHull(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Computes the convex hull of a geometry provided in Well-Known Text (WKT) format. The convex hull is the smallest convex polygon that fully encloses all points of the input geometry.
