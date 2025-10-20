@@ -40,10 +40,10 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - TEXT [ST_Envelope](#st_envelope)(TEXT wkt)
  - TEXT [ST_GeometryType](#st_geometrytype)(TEXT wkt)
  - REAL [ST_Height](#st_height)(TEXT wkt)
- - ST_InteriorPoint(wkt) => wkt
- - ST_Intersection(wkt, wkt) => wkt
- - ST_Intersects(wkt, wkt) => int(1 = true, 0 = false)
- - ST_IsEmpty(wkt) => int(1 = true, 0 = false)
+ - TEXT [ST_InteriorPoint](#st_interiorpoint)(wkt)
+ - TEXT [ST_Intersection](#st_intersection)(TEXT wkt, TEXT other_wkt)
+ - INTEGER [ST_Intersects](#st_intersects)(TEXT wkt, TEXT other_wkt)
+ - INTEGER [ST_IsEmpty](#st_isempty)(TEXT wkt)
  - ST_IsRectangle(wkt) => int(1 = true, 0 = false)
  - ST_IsSimple(wkt) => int(1 = true, 0 = false)
  - ST_IsValid(wkt) => int(1 = true, 0 = false)
@@ -520,3 +520,95 @@ Well-Known Text (WKT) representation of a geometry.
 Description
 
 Calculates the height of the minimum bounding rectangle (MBR), also known as the envelope, for a given geometry in Well-Known Text (WKT) format. The height is the difference between the maximum and minimum Y-coordinates of the geometry's envelope.
+
+## ST_InteriorPoint
+
+Synopsis
+
+```sql
+TEXT ST_InteriorPoint(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns a point guaranteed to lie in the interior of a given geometry, based on its Well-Known Text (WKT) representation. This method is especially useful for labeling or anchoring geometries such as polygons or multipolygons.
+
+## ST_Intersection
+
+Synopsis
+
+```sql
+TEXT ST_Intersection(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Computes the geometric intersection of two geometries provided in Well-Known Text (WKT) format. The result is a new geometry representing the shared spatial area between the two inputs - where they overlap or touch.
+
+## ST_Intersects
+
+Synopsis
+
+```sql
+INTEGER ST_Intersects(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether two geometries intersect, based on their Well-Known Text (WKT) representations. Two geometries intersect if they share at least one point in space, including touching at boundaries or overlapping interiors. The method returns 1 (true) if the first geometry intersects the second, and 0 (false) otherwise.
+
+## ST_IsEmpty
+
+Synopsis
+
+```sql
+INTEGER ST_IsEmpty(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Tests whether the set of points covered in this Geometry is empty. Note this test is for topological emptiness, not structural emptiness. A collection containing only empty elements is reported as empty.  The method returns 1 (true) if the geometry is empty, and 0 (false) otherwise.
