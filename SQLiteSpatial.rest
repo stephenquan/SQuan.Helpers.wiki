@@ -38,8 +38,8 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - INTEGER [ST_EqualsNormalized](#st_equalsnormalized)(TEXT wkt, TEXT other_wkt)
  - INTEGER [ST_EqualsTopologically](#st_equalstopologically)(TEXT wkt, TEXT other_wkt)
  - TEXT [ST_Envelope](#st_envelope)(TEXT wkt)
- - ST_GeometryType(wkt) => string
- - ST_Height(wkt) => double
+ - TEXT [ST_GeometryType](#st_geometrytype)(TEXT wkt)
+ - REAL [ST_Height](#st_height)(TEXT wkt)
  - ST_InteriorPoint(wkt) => wkt
  - ST_Intersection(wkt, wkt) => wkt
  - ST_Intersects(wkt, wkt) => int(1 = true, 0 = false)
@@ -480,3 +480,43 @@ Well-Known Text (WKT) representation of a geometry.
 Description
 
 Computes the minimum bounding rectangle (MBR), also known as the envelope, of a geometry provided in Well-Known Text (WKT) format. The envelope is the smallest axis-aligned rectangle that fully contains the input geometry.
+
+## ST_GeometryType
+
+Synopsis
+
+```sql
+TEXT ST_GeometryType(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the type of geometry represented by a Well-Known Text (WKT) string. This method identifies the geometry class and returns it as a string.
+
+## ST_Height
+
+Synopsis
+
+```sql
+ST_Height(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Calculates the height of the minimum bounding rectangle (MBR), also known as the envelope, for a given geometry in Well-Known Text (WKT) format. The height is the difference between the maximum and minimum Y-coordinates of the geometry's envelope.
