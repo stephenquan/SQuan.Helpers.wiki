@@ -27,7 +27,7 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - TEXT [ST_Centroid](#st_centroid)(TEXT wkt)
  - INTEGER [ST_Contains](#st_contains)(TEXT wkt, TEXT other_wkt)
  - TEXT [ST_ConvexHull](#st_convexhull)(TEXT wkt)
- - ST_CoveredBy(wkt, wkt) => int(1 = true, 0 = false)
+ - INTEGER [ST_CoveredBy](#st_coveredby)(TEXT wkt, TEXT other_wkt)
  - ST_Covers(wkt, wkt) => int(1 = true, 0 = false)
  - ST_Crosses(wkt, wkt) => int(1 = true, 0 = false)
  - ST_Difference(wkt, wkt) => wkt
@@ -157,7 +157,6 @@ Description
 
 Calculates the geometric center (centroid) of a geometry provided in Well-Known Text (WKT) format. The centroid is the arithmetic mean position of all the points in the shape and may not necessarily lie within the geometry itself (e.g., for concave polygons).
 
-
 ## ST_Contains
 
 Synopsis
@@ -203,3 +202,29 @@ Well-Known Text (WKT) representation of a geometry.
 Description
 
 Computes the convex hull of a geometry provided in Well-Known Text (WKT) format. The convex hull is the smallest convex polygon that fully encloses all points of the input geometry.
+
+## ST_CoveredBy
+
+Synopsis
+
+```sql
+INTEGER ST_CoveredBy(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether one geometry is spatially covered by another, based on their Well-Known Text (WKT) representations. A geometry is considered "covered by" another if every point of the first geometry lies within or on the boundary of the second geometry. The method returns 1 (true) if the first geometry is covered by the second, and 0 (false) otherwise.
