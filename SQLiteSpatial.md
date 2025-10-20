@@ -21,9 +21,9 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
 
 # Functions
 
- - [double ST_Area(polygon_wkt)](#st_area)
- - [wkt ST_Boundary(wkt)](#st_boundary)
- - ST_Buffer(wkt, double) => wkt
+ - [double ST_Area(Text polygon_wkt)](#st_area)
+ - [Text ST_Boundary(Text wkt)](#st_boundary)
+ - [Text ST_Buffer(Text wkt, Double distance)](#st_buffer)
  - ST_Centroid(wkt) => wkt
  - ST_Contains(wkt, wkt) => int (1 = true, 0 = false)
  - ST_ConvexHull(wkt) => wkt
@@ -69,12 +69,12 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
 Synopsis
 
 ```sql
-double ST_Area(polygon_wkt)
+double ST_Area(Text polygon_wkt)
 ```
 
 Parameters
 
-`polygon_wkt` `TEXT`
+`polygon_wkt` `Text`
 
 Well-Known Text (WKT) representation of a polygon geometry.
 Format: "POLYGON ((x1 y1, x2 y2, ..., x1 y1))".
@@ -91,12 +91,12 @@ Returns the area in square units based on the coordinate system of the polygon.
 Synopsis
 
 ```sql
-wkt ST_Boundary(wkt)
+Text ST_Boundary(Text wkt)
 ```
 
 Parameters
 
-`wkt` `TEXT`
+`wkt` `Text`
 
 Well-Known Text (WKT) representation of a geometry.
 
@@ -106,3 +106,25 @@ Computes the boundary of a geometry from its Well-Known Text (WKT) representatio
 For a polygon, the boundary consists of its exterior and interior rings.
 For a linestring, the boundary includes its endpoints.
 Returns a WKT string representing the boundary geometry.
+
+## ST_Buffer
+
+Synopsis
+
+```sql
+Text ST_Buffer(Text wkt, Double distance)
+```
+
+Parameters
+
+`wkt` `Text`
+
+Well-Known Text (WKT) representation of a geometry.
+
+`distance` `Double`
+
+The width of the buffer (may be positive, negative, or 0).
+
+Description
+
+Computes a buffer region around a geometry defined by its Well-Known Text (WKT) representation. The buffer is a polygon that encloses all points within the specified distance from the original geometry.
