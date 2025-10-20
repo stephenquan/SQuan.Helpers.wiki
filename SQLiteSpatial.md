@@ -10,11 +10,51 @@ using SQuan.Helper.SQLiteSpatial;
 
 # Example
 
+## Starter Example
+
 ```c#
 SQLiteSpatialConnection db = new(":memory:");
 double area_50_units = db.ExecuteScalar<double>("SELECT ST_Area('POLYGON((10 10,20 10,20 20,10 10))')");
 string? centroid_at_16_13 = db.ExecuteScalar<string>("SELECT ST_Centroid('POLYGON((10 10,20 10,20 20,10 10))')");
 string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)', 5)");
+```
+
+## Basic spatial index example
+
+```c#
+public partial class UsaCities
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string Color { get; set; } = "Black";
+    public string Geometry { get; set; } = string.Empty;
+}
+```
+
+```c#
+// Create UsaCities, populate UsaCities, create R*Tree spatial index.
+SQLiteSpatialConnection db = new(":memory:");
+db.Execute("CREATE TABLE UsaCities (Id INTEGER PRIMARY KEY, Name TEXT, Color TEXT, Geometry TEXT)");
+db.Execute("INSERT INTO UsaCities (Name, Color, Geometry) VALUES ('Los Angeles,CA', '#08102c', 'POINT(-118.2437 34.0522)')");
+db.Execute("INSERT INTO UsaCities (Name, Color, Geometry) VALUES ('New York,NY', '#65a1d3', 'POINT(-74.006 40.7128)')");
+db.Execute("CREATE VIRTUAL TABLE UsaCities_rtree USING rtree(Id, MinX, MaxX, MinY, MaxY)");
+db.Execute("INSERT INTO UsaCities_rtree SELECT Id, ST_MinX(geometry), ST_MaxX(geometry), ST_MinY(geometry), ST_MaxY(geometry) FROM UsaCities");
+```
+
+```c#
+// Query the R*Tree spatial index.
+var cities = db.Query<UsaCities>("""
+SELECT *
+FROM   UsaCities c,
+       UsaCities_rtree r
+WHERE  r.MinX <= -114.134458 AND r.MaxX >= -124.410607
+AND    r.MinY <= 42.009659   AND r.MaxY >= 32.534231
+AND    c.Id = r.Id
+""");
+foreach (var city in cities)
+{
+    // Do something with the matching city.
+}
 ```
 
 # Functions
