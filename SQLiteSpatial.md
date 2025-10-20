@@ -31,22 +31,20 @@ public partial class UsaCities
 }
 ```
 
-```sql
--- schema.sql
--- Create UsaCities.
+```c#
+// Create in-memory database. Create and populate UsaCities. Create and populate R*Tree spatial index.
+SQLiteSpatialConnection db = new(":memory:");
+string schema = """
 CREATE TABLE UsaCities (Id INTEGER PRIMARY KEY, Name TEXT, Color TEXT, Geometry TEXT;
--- Populate UsaCities.
 INSERT INTO UsaCities (Name, Color, Geometry) VALUES ('Los Angeles,CA', '#08102c', 'POINT(-118.2437 34.0522);
 INSERT INTO UsaCities (Name, Color, Geometry) VALUES ('New York,NY', '#65a1d3', 'POINT(-74.006 40.7128);
--- Create and Populate UsaCities_rtree R*Tree spatial index.
 CREATE VIRTUAL TABLE UsaCities_rtree USING rtree(Id, MinX, MaxX, MinY, MaxY);
 INSERT INTO UsaCities_rtree SELECT Id, ST_MinX(geometry), ST_MaxX(geometry), ST_MinY(geometry), ST_MaxY(geometry) FROM UsaCities;
-```
-
-```c#
-// Create UsaCities, populate UsaCities, create R*Tree spatial index.
-SQLiteSpatialConnection db = new(":memory:");
-await db.ExecuteSchema("schema.sql");
+""";
+foreach (var sql in schema.Split(';', StringSplitOptions.RemoveEmptyEntries)
+{
+    db.Execute(sql);
+}
 ```
 
 ```c#
