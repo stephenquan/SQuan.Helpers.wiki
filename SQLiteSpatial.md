@@ -22,8 +22,8 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
 # Functions
 
  - double [ST_Area](#st_area)(Text polygon_wkt) 
- - [Text ST_Boundary(Text wkt)](#st_boundary)
- - [Text ST_Buffer(Text wkt, Double distance)](#st_buffer)
+ - Text [ST_Boundary](#st_boundary)(Text wkt)
+ - Text [ST_Buffer](#st_buffer)(Text wkt, Double distance)
  - ST_Centroid(wkt) => wkt
  - ST_Contains(wkt, wkt) => int (1 = true, 0 = false)
  - ST_ConvexHull(wkt) => wkt
@@ -96,7 +96,9 @@ Text ST_Boundary(Text wkt)
 
 Parameters
 
-`wkt` `Text`
+```sql
+Text wkt
+```
 
 Well-Known Text (WKT) representation of a geometry.
 
@@ -117,11 +119,15 @@ Text ST_Buffer(Text wkt, Double distance)
 
 Parameters
 
-`wkt` `Text`
+```sql
+Text wkt
+```
 
 Well-Known Text (WKT) representation of a geometry.
 
-`distance` `Double`
+```sql
+Double distance
+```
 
 The width of the buffer (may be positive, negative, or 0).
 
