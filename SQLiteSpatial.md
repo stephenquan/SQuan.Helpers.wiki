@@ -46,10 +46,10 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - INTEGER [ST_IsRectangle](#st_isrectangle)(TEXT wkt)
  - INTEGER [ST_IsSimple](#st_issimple)(TEXT wkt)
  - INTEGER [ST_IsValid](#st_isvalid)(TEXT wkt)
- - ST_Length(wkt) => double
- - ST_Point(x,y) => point_wkt
- - ST_Reverse(wkt) => wkt
- - ST_SetSRID(wkt, int) => wkt
+ - REAL [ST_Length](#st_length)(TEXT wkt)
+ - TEXT [ST_Point](#st_point)(REAL x, REAL y)
+ - TEXT [ST_Reverse](#st_reverse)(TEXT wkt)
+ - TEXT [ST_SetSRID](#st_setsrid)(TEXT wkt, int srid)
  - ST_SRID(wkt) => int
  - ST_SymmetricDifference(wkt, wkt) => wkt
  - ST_Touches(wkt, wkt) => int(1 = true, 0 = false)
@@ -691,3 +691,88 @@ Well-Known Text (WKT) representation of a geometry.
 Description
 
 Tests whether a given geometry, provided in Well-Known Text (WKT) format, is topologically valid according to the OGC SFS specification. The method returns 1 (true) if the geometry is valid, and 0 (false) otherwise.
+
+## ST_Length
+
+Synopsis
+
+```sql
+REAL ST_Length(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Calculates the total length of a geometry provided in Well-Known Text (WKT) format. This method is typically used for linear geometries such as LINESTRING or MULTILINESTRING, and returns the sum of all segment lengths. If the input is null or invalid, the method returns null.
+
+## ST_Point
+
+Synopsis
+
+```sql
+TEXT ST_Point(REAL x, REAL y)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Constructs a POINT geometry in Well-Known Text (WKT) format using the provided x and y coordinates. This method is useful for generating spatial data from raw coordinate values.
+
+## ST_Reverse
+
+Synopsis
+
+```sql
+TEXT ST_Reverse(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Reverses the order of vertices in a linear geometry provided in Well-Known Text (WKT) format. This method is typically used with LINESTRING or MULTILINESTRING geometries to invert the direction of traversal.
+
+## ST_SetSRID
+
+Synopsis
+
+```sql
+TEXT ST_SetSRID(TEXT wkt, int srid)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+INTEGER srid
+```
+An integer representing the Spatial Reference System Identifier (e.g., 4326 for WGS 84, 3857 for Web Mercator).
+
+Description
+
+Assigns a Spatial Reference System Identifier (SRID) to a geometry represented in Well-Known Text (WKT) format. The SRID defines the coordinate system and projection used for interpreting the geometry's coordinates. This method does not alter the geometry itself, only its spatial reference metadata.
