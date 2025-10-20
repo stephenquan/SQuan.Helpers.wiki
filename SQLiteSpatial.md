@@ -102,4 +102,7 @@ Well-Known Text (WKT) representation of a geometry.
 
 Description
 
-Returns the boundary, or an empty geometry of appropriate dimension if this Geometry is empty.
+Computes the boundary of a geometry from its Well-Known Text (WKT) representation.
+For a polygon, the boundary consists of its exterior and interior rings.
+For a linestring, the boundary includes its endpoints.
+Returns a WKT string representing the boundary geometry.
