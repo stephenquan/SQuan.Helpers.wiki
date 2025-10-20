@@ -63,7 +63,7 @@ foreach (var city in cities)
 }
 ```
 
-# SQLite Spatial C# Classes and Methods
+# C# Classes and Methods
 
 ## SQLiteSpatialConnection
 
@@ -74,7 +74,7 @@ Constructor
 
  - SQLiteSpatialConnection SQLiteSpatialConnection(string databasePath, SQLiteOpenFlags openFlag)
 
-### SQLiteSpatialConnection constructor
+### Constructor
 
 Synopsis
 
@@ -114,9 +114,43 @@ Methods
 
 ### ToGeometry
 
+Synopsis
+
+```c#
+NetTopologySuite.Geomerties.Geometry? SQLiteSpatialExtensions.ToGeometry(this string wkt)
+```
+
+Parameters
+
+`string wkt`
+
+The WKT representation of the geometry.
+
+Description
+
+Obtains a Geometry object from its WKT representation, utilizing caching for performance.
+
 ### EnableSpatialExtensions
 
-# SQLite Spatial SQL Functions
+Synopsis
+
+```c#
+void SQLiteSpatialExtensions.EnableSpatialExtensions(this SQLiteConnection db)
+```
+
+Parameters
+
+```c#
+SQLiteConnection db
+```
+
+A SQLite connection.
+
+Description
+
+Applies spatial extensions to the given SQLite connection.
+
+# SQL Functions
 
  - REAL [ST_Area](#st_area)(TEXT polygon_wkt) 
  - TEXT [ST_Boundary](#st_boundary)(TEXT wkt)
