@@ -24,7 +24,7 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - double [ST_Area](#st_area)(Text polygon_wkt) 
  - Text [ST_Boundary](#st_boundary)(Text wkt)
  - Text [ST_Buffer](#st_buffer)(Text wkt, Double distance)
- - ST_Centroid(wkt) => wkt
+ - Text [ST_Centroid](#st_centroid)(Text wkt)
  - ST_Contains(wkt, wkt) => int (1 = true, 0 = false)
  - ST_ConvexHull(wkt) => wkt
  - ST_CoveredBy(wkt, wkt) => int(1 = true, 0 = false)
@@ -74,7 +74,9 @@ double ST_Area(Text polygon_wkt)
 
 Parameters
 
-`polygon_wkt` `Text`
+```sql
+Text polygon_wkt
+```
 
 Well-Known Text (WKT) representation of a polygon geometry.
 Format: "POLYGON ((x1 y1, x2 y2, ..., x1 y1))".
@@ -134,3 +136,23 @@ The width of the buffer (may be positive, negative, or 0).
 Description
 
 Computes a buffer region around a geometry defined by its Well-Known Text (WKT) representation. The buffer is a polygon that encloses all points within the specified distance from the original geometry.
+
+## ST_Centroid
+
+Synopsis
+
+```sql
+Text ST_Centroid(Text wkt)
+```
+
+Parameters
+
+```sql
+Text wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Calculates the geometric center (centroid) of a geometry provided in Well-Known Text (WKT) format. The centroid is the arithmetic mean position of all the points in the shape and may not necessarily lie within the geometry itself (e.g., for concave polygons).
