@@ -21,7 +21,7 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
 
 # Functions
 
- - [double ST_Area(polygon_wkt)](st_area)
+ - [double ST_Area(polygon_wkt)](#st_area)
  - ST_Boundary(wkt) => wkt
  - ST_Buffer(wkt, double) => wkt
  - ST_Centroid(wkt) => wkt
