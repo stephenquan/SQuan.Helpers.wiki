@@ -63,16 +63,12 @@ foreach (var city in cities)
 }
 ```
 
-# C# Classes and Methods
+# C# Classes
 
 ## SQLiteSpatialConnection
 
 Represents a specialized SQLiteConnection> that enables spatial capabilities for SQLite databases.
 This class automatically enables spatial extensions upon initialization, allowing spatial queries and operations.
-
-Constructor
-
- - SQLiteSpatialConnection SQLiteSpatialConnection(string databasePath, SQLiteOpenFlags openFlag)
 
 ### Constructor
 
@@ -106,11 +102,6 @@ Enables spatial extensions for the underlying SQLite database connection.
 
 Extension methods for enabling and using spatial functions in SQLite connections.
 Includes helpers for registering NetTopologySuite-based spatial functions and caching WKT geometries for performance.
-
-Methods
-
- - NetTopologySuite.Geomerties.Geometry? ToGeometry(this string wkt)
- - void EnableSpatialExtensions(this SQLiteConnection db)
 
 ### ToGeometry
 
@@ -148,7 +139,7 @@ A SQLite connection.
 
 Description
 
-Applies spatial extensions to the given SQLite connection.
+This is an internal function for applying spatial extensions to the given SQLite connection.
 
 # SQL Functions
 
