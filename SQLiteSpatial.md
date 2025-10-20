@@ -47,6 +47,10 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - INTEGER [ST_IsSimple](#st_issimple)(TEXT wkt)
  - INTEGER [ST_IsValid](#st_isvalid)(TEXT wkt)
  - REAL [ST_Length](#st_length)(TEXT wkt)
+ - REAL [ST_MaxX](#st_maxx)(TEXT wkt)
+ - REAL [ST_MinX](#st_minx)(TEXT wkt)
+ - REAL [ST_MaxY](#st_maxy)(TEXT wkt)
+ - REAL [ST_MinY](#st_miny)(TEXT wkt)
  - TEXT [ST_Point](#st_point)(REAL x, REAL y)
  - TEXT [ST_Reverse](#st_reverse)(TEXT wkt)
  - TEXT [ST_SetSRID](#st_setsrid)(TEXT wkt, int srid)
@@ -57,11 +61,7 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - REAL [ST_Width](#st_width)(TEXT wkt)
  - INTEGER [ST_Within](#st_within)(TEXT wkt, TEXT other_wkt)
  - REAL [ST_X](#st_x)(TEXT wkt)
- - REAL [ST_XMax](#st_xmax)(TEXT wkt)
- - REAL [ST_XMin](#st_xmin)(TEXT wkt)
  - REAL [ST_Y]($st_y)(wkt)
- - REAL [ST_YMax](#st_ymax)(TEXT wkt)
- - REAL [ST_YMin](#st_ymin)(TEXT wkt)
 
 ## ST_Area
 
@@ -712,6 +712,86 @@ Description
 
 Calculates the total length of a geometry provided in Well-Known Text (WKT) format. This method is typically used for linear geometries such as LINESTRING or MULTILINESTRING, and returns the sum of all segment lengths. If the input is null or invalid, the method returns null.
 
+## ST_MaxX
+
+Synopsis
+
+```sql
+REAL ST_MaxX(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the maximum X-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the rightmost horizontal extent of the geometry's bounding box. This method is especially useful for populating SQLite R*Tree indexes, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
+
+## ST_MinX
+
+Synopsis
+
+```sql
+REAL ST_MinX(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the minimum X-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the leftmost horizontal extent of the geometry's bounding box. This method is especially useful for populating SQLite R*Tree indexes, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
+
+## ST_MaxY
+
+Synopsis
+
+```sql
+REAL ST_MaxY(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the maximum Y-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the topmost vertical extent of the geometry's bounding box. This method is especially useful for populating SQLite R*Tree indexes, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
+
+## ST_MinY
+
+Synopsis
+
+```sql
+REAL ST_MinY(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the minimum Y-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the bottommost vertical extent of the geometry's bounding box. This method is especially useful for populating SQLite R*Tree indexes, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
+
 ## ST_Point
 
 Synopsis
@@ -941,46 +1021,6 @@ Description
 
 Extracts the X-coordinate of the centroid (geometric center) of a geometry provided in Well-Known Text (WKT) format. The centroid represents the average position of all points in the geometry and is useful for labeling, spatial indexing, and geometric analysis.
 
-## ST_XMax
-
-Synopsis
-
-```sql
-REAL ST_XMax(TEXT wkt)
-```
-
-Parameters
-
-```sql
-TEXT wkt
-```
-
-Well-Known Text (WKT) representation of a geometry.
-
-Description
-
-Returns the maximum X-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the rightmost horizontal extent of the geometry's bounding box. This method is especially useful for populating SQLite R*Tree indexes, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
-
-## ST_XMin
-
-Synopsis
-
-```sql
-REAL ST_XMin(TEXT wkt)
-```
-
-Parameters
-
-```sql
-TEXT wkt
-```
-
-Well-Known Text (WKT) representation of a geometry.
-
-Description
-
-Returns the minimum X-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the leftmost horizontal extent of the geometry's bounding box. This method is especially useful for populating SQLite R*Tree indexes, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
-
 ## ST_Y
 
 Synopsis
@@ -1000,43 +1040,3 @@ Well-Known Text (WKT) representation of a geometry.
 Description
 
 Extracts the Y-coordinate of the centroid (geometric center) of a geometry provided in Well-Known Text (WKT) format. The centroid represents the average position of all points in the geometry and is useful for labeling, spatial indexing, and geometric analysis.
-
-## ST_YMax
-
-Synopsis
-
-```sql
-REAL ST_YMax(TEXT wkt)
-```
-
-Parameters
-
-```sql
-TEXT wkt
-```
-
-Well-Known Text (WKT) representation of a geometry.
-
-Description
-
-Returns the maximum Y-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the topmost vertical extent of the geometry's bounding box. This method is especially useful for populating SQLite R*Tree indexes, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
-
-## ST_YMin
-
-Synopsis
-
-```sql
-REAL ST_YMin(TEXT wkt)
-```
-
-Parameters
-
-```sql
-TEXT wkt
-```
-
-Well-Known Text (WKT) representation of a geometry.
-
-Description
-
-Returns the minimum Y-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the bottommost vertical extent of the geometry's bounding box. This method is especially useful for populating SQLite R*Tree indexes, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
