@@ -63,7 +63,60 @@ foreach (var city in cities)
 }
 ```
 
-# Functions
+# SQLite Spatial C# Classes and Methods
+
+## class SQLiteSpatialConnection
+
+Represents a specialized SQLiteConnection> that enables spatial capabilities for SQLite databases.
+This class automatically enables spatial extensions upon initialization, allowing spatial queries and operations.
+
+Constructor
+
+ - SQLiteSpatialConnection SQLiteSpatialConnection(string databasePath, SQLiteOpenFlags openFlag)
+
+### SQLiteSpatialConnection.SQLiteSpatialConnection
+
+Synopsis
+
+```sql
+SQLiteSpatialConnection SQLiteSpatialConnection(string databasePath, SQLiteOpenFlags openFlag)
+```
+
+Parameters
+
+```c#
+string databasePath
+```
+
+The file path to the SQLite database.
+
+```c#
+SQLiteOpenFlags openFlag
+```
+
+The flags controlling how the database is opened.
+Defaults to `SQLiteOpenFlags.ReadWrite` | `SQLiteOpenFlags.Create` | `SQLiteOpenFlags.FullMutex`.
+
+Description
+
+Initializes a new instance of the SQLiteSpatialConnection class.
+Enables spatial extensions for the underlying SQLite database connection.
+
+## class SQLiteSpatialExtensions
+
+Extension methods for enabling and using spatial functions in SQLite connections.
+Includes helpers for registering NetTopologySuite-based spatial functions and caching WKT geometries for performance.
+
+Methods
+
+ - NetTopologySuite.Geomerties.Geometry? ToGeometry(this string wkt)
+ - void EnableSpatialExtensions(this SQLiteConnection db)
+
+### SQLiteSpatialExtensions.ToGeometry
+
+### SQLiteSpatialExtensions.EnableSpatialExtensions
+
+# SQLite Spatial SQL Functions
 
  - REAL [ST_Area](#st_area)(TEXT polygon_wkt) 
  - TEXT [ST_Boundary](#st_boundary)(TEXT wkt)
