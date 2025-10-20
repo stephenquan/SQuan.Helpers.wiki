@@ -56,12 +56,12 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - TEXT [ST_Union](#st_union)(TEXT wkt, TEXT other_wkt)
  - REAL [ST_Width](#st_width)(TEXT wkt)
  - INTEGER [ST_Within](#st_within)(TEXT wkt, TEXT other_wkt)
- - ST_X(wkt) => double
- - ST_XMin(wkt) => double
- - ST_XMax(wkt) => double
- - ST_Y(wkt) => double
- - ST_YMin(wkt) => double
- - ST_YMax(wkt) => double
+ - REAL [ST_X](#st_x)(TEXT wkt)
+ - REAL [ST_XMax](#st_xmax)(TEXT wkt)
+ - REAL [ST_XMin](#st_xmin)(TEXT wkt)
+ - REAL [ST_Y]($st_y)(wkt)
+ - REAL [ST_YMax](#st_ymax)(TEXT wkt)
+ - REAL [ST_YMin](#st_ymin)(TEXT wkt)
 
 ## ST_Area
 
@@ -920,3 +920,123 @@ Well-Known Text (WKT) representation of a secondary geometry.
 Description
 
 Determines whether the first geometry is completely contained within the second geometry, based on their Well-Known Text (WKT) representations. This method returns 1 (true) if every point of the first geometry lies inside the second geometry, including its boundary, and 0 (false) otherwise.
+
+## ST_X
+
+Synopsis
+
+```sql
+REAL ST_X(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Extracts the X-coordinate of the centroid (geometric center) of a geometry provided in Well-Known Text (WKT) format. The centroid represents the average position of all points in the geometry and is useful for labeling, spatial indexing, and geometric analysis.
+
+## ST_XMax
+
+Synopsis
+
+```sql
+REAL ST_XMax(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the maximum X-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the rightmost horizontal extent of the geometry's bounding box. This method is especially useful when populating or querying SQLite RTree indexes*, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
+
+## ST_XMin
+
+Synopsis
+
+```sql
+REAL ST_XMin(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the minimum X-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the leftmost horizontal extent of the geometry's bounding box. This method is especially useful when populating or querying SQLite RTree indexes*, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
+
+## ST_Y
+
+Synopsis
+
+```sql
+REAL ST_Y(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Extracts the Y-coordinate of the centroid (geometric center) of a geometry provided in Well-Known Text (WKT) format. The centroid represents the average position of all points in the geometry and is useful for labeling, spatial indexing, and geometric analysis.
+
+## ST_YMax
+
+Synopsis
+
+```sql
+REAL ST_YMax(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the maximum Y-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the topmost vertical extent of the geometry's bounding box. This method is especially useful when populating or querying SQLite RTree indexes*, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
+
+## ST_YMin
+
+Synopsis
+
+```sql
+REAL ST_YMin(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Returns the minimum Y-coordinate of the envelope (Minimum Bounding Rectangle, or MBR) of a geometry provided in Well-Known Text (WKT) format. This value represents the bottommost vertical extent of the geometry's bounding box. This method is especially useful when populating or querying SQLite RTree indexes*, which require bounding box coordinates (xmin, xmax, ymin, ymax) to efficiently index and search spatial data.
