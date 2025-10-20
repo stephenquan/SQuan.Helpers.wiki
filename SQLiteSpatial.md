@@ -21,11 +21,11 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
 
 # Functions
 
- - double [ST_Area](#st_area)(Text polygon_wkt) 
- - Text [ST_Boundary](#st_boundary)(Text wkt)
- - Text [ST_Buffer](#st_buffer)(Text wkt, Double distance)
- - Text [ST_Centroid](#st_centroid)(Text wkt)
- - ST_Contains(wkt, wkt) => int (1 = true, 0 = false)
+ - REAL [ST_Area](#st_area)(TEXT polygon_wkt) 
+ - TEXT [ST_Boundary](#st_boundary)(TEXT wkt)
+ - TEXT [ST_Buffer](#st_buffer)(TEXT wkt, REAL distance)
+ - TEXT [ST_Centroid](#st_centroid)(TEXT wkt)
+ - INTEGER [ST_Contains](#st_contains)(TEXT wkt, TEXT other_wkt)
  - ST_ConvexHull(wkt) => wkt
  - ST_CoveredBy(wkt, wkt) => int(1 = true, 0 = false)
  - ST_Covers(wkt, wkt) => int(1 = true, 0 = false)
@@ -69,13 +69,13 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
 Synopsis
 
 ```sql
-double ST_Area(Text polygon_wkt)
+REAL ST_Area(TEXT polygon_wkt)
 ```
 
 Parameters
 
 ```sql
-Text polygon_wkt
+TEXT polygon_wkt
 ```
 
 Well-Known Text (WKT) representation of a polygon geometry.
@@ -93,13 +93,13 @@ Returns the area in square units based on the coordinate system of the polygon.
 Synopsis
 
 ```sql
-Text ST_Boundary(Text wkt)
+TEXT ST_Boundary(TEXT wkt)
 ```
 
 Parameters
 
 ```sql
-Text wkt
+TEXT wkt
 ```
 
 Well-Known Text (WKT) representation of a geometry.
@@ -116,19 +116,19 @@ Returns a WKT string representing the boundary geometry.
 Synopsis
 
 ```sql
-Text ST_Buffer(Text wkt, Double distance)
+TEXT ST_Buffer(TEXT wkt, REAL distance)
 ```
 
 Parameters
 
 ```sql
-Text wkt
+TEXT wkt
 ```
 
 Well-Known Text (WKT) representation of a geometry.
 
 ```sql
-Double distance
+REAL distance
 ```
 
 The width of the buffer (may be positive, negative, or 0).
@@ -142,13 +142,13 @@ Computes a buffer region around a geometry defined by its Well-Known Text (WKT) 
 Synopsis
 
 ```sql
-Text ST_Centroid(Text wkt)
+TEXT ST_Centroid(TEXT wkt)
 ```
 
 Parameters
 
 ```sql
-Text wkt
+TEXT wkt
 ```
 
 Well-Known Text (WKT) representation of a geometry.
@@ -156,3 +156,30 @@ Well-Known Text (WKT) representation of a geometry.
 Description
 
 Calculates the geometric center (centroid) of a geometry provided in Well-Known Text (WKT) format. The centroid is the arithmetic mean position of all the points in the shape and may not necessarily lie within the geometry itself (e.g., for concave polygons).
+
+
+## ST_Contains
+
+Synopsis
+
+```sql
+INTEGER ST_Contains(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether one geometry contains another, based on their Well-Known Text (WKT) representations. The method returns 1 (true) if the first geometry completely contains the second, and 0 (false) otherwise.
