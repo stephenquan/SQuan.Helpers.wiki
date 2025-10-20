@@ -64,6 +64,24 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - ST_YMin(wkt) => double
  - ST_YMax(wkt) => double
 
-## ST_Area(polygon_wkt) => double
+## ST_Area
 
-Returns the area of a polygonal geometry.
+Synopsis
+
+```sql
+double ST_Area(polygon_wkt)
+```
+
+Parameters
+
+`polygon_wkt` `TEXT`
+
+Well-Known Text (WKT) representation of a polygon geometry.
+Format: "POLYGON ((x1 y1, x2 y2, ..., x1 y1))".
+Coordinates define the outer ring and optionally inner rings (holes).
+
+Description
+
+Calculates the area of a polygon from its Well-Known Text (WKT) representation.
+The input must be a valid WKT string in POLYGON format.
+Returns the area in square units based on the coordinate system of the polygon.
