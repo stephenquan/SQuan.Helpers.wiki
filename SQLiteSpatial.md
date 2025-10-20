@@ -67,7 +67,7 @@ foreach (var city in cities)
 
 ## SQLiteSpatialConnection
 
-Represents a specialized SQLiteConnection> that enables spatial capabilities for SQLite databases.
+Represents a specialized SQLiteConnection that enables spatial capabilities for SQLite databases.
 This class automatically enables spatial extensions upon initialization, allowing spatial queries and operations.
 
 ### Constructor
