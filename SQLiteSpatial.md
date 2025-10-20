@@ -37,7 +37,7 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - INTEGER [ST_EqualsExact](#st_equalsexact)(TEXT wkt, TEXT other_wkt)
  - INTEGER [ST_EqualsNormalized](#st_equalsnormalized)(TEXT wkt, TEXT other_wkt)
  - INTEGER [ST_EqualsTopologically](#st_equalstopologically)(TEXT wkt, TEXT other_wkt)
- - ST_Envelope(wkt) => wkt
+ - TEXT [ST_Envelope](#st_envelope)(TEXT wkt)
  - ST_GeometryType(wkt) => string
  - ST_Height(wkt) => double
  - ST_InteriorPoint(wkt) => wkt
@@ -460,3 +460,23 @@ Well-Known Text (WKT) representation of a secondary geometry.
 Description
 
 Determines whether two geometries are topologically equal, based on their Well-Known Text (WKT) representations. Two geometries are considered topologically equal if they represent the same spatial structure, regardless of differences in coordinate order or representation. The method returns 1 (true) if the first geometry is topologically equal to the second, and 0 (false) otherwise.
+
+## ST_Envelope
+
+Synopsis
+
+```sql
+TEXT ST_Envelope(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Computes the minimum bounding rectangle (MBR), also known as the envelope, of a geometry provided in Well-Known Text (WKT) format. The envelope is the smallest axis-aligned rectangle that fully contains the input geometry.
