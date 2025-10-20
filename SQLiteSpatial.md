@@ -33,10 +33,10 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - TEXT [ST_Difference](#st_difference)(TEXT wkt, TEXT other_wkt)
  - INTEGER [ST_Disjoint](#st_disjoint)(TEXT wkt, other_wkt)
  - REAL [ST_Distance](#st_distance)(TEXT wkt, TEXT other_wkt)
- - ST_Equals(wkt, wkt) => int(1 = true, 0 = false)
- - ST_EqualsExact(wkt, wkt) => int(1 = true, 0 = false)
- - ST_EqualsNormalized(wkt, wkt) => int(1 = true, 0 = false)
- - ST_EqualsTopologically(wkt, wkt) => int(1 = true, 0 = false)
+ - INTEGER [ST_Equals](#st_equals)(TEXT wkt, TEXT other_wkt)
+ - INTEGER [ST_EqualsExact](#st_equalsexact)(TEXT wkt, TEXT other_wkt)
+ - INTEGER [ST_EqualsNormalized](#st_equalsnormalized)(TEXT wkt, TEXT other_wkt)
+ - INTEGER [ST_EqualsTopologically](#st_equalstopologically)(TEXT wkt, TEXT other_wkt)
  - ST_Envelope(wkt) => wkt
  - ST_GeometryType(wkt) => string
  - ST_Height(wkt) => double
@@ -356,3 +356,107 @@ Well-Known Text (WKT) representation of a secondary geometry.
 Description
 
 Calculates the shortest distance between two geometries provided in Well-Known Text (WKT) format. The result is a non-negative value representing the minimum distance between any two points from the input geometries. If either input is null or invalid, the method returns null.
+
+## ST_Equals
+
+Synopsis
+
+```sql
+INTEGER ST_Equals(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether two geometries are topologically equal, based on their Well-Known Text (WKT) representations. Two geometries are considered topologically equal if they represent the same spatial structure, regardless of differences in coordinate order or representation. The method returns 1 (true) if the first geometry is topologically equal to the second, and 0 (false) otherwise.
+
+## ST_EqualsExact
+
+Synopsis
+
+```sql
+INTEGER ST_EqualsExact(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether two geometries are exactly equal in both shape and coordinate order, based on their Well-Known Text (WKT) representations. This method performs a strict comparison, requiring that both geometries have identical types, vertex sequences, and structure. The method returns 1 (true) if the first geometry is exactly equal to the second, and 0 (false) otherwise.
+
+## ST_EqualsNormalized
+
+Synopsis
+
+```sql
+INTEGER ST_EqualsNormalized(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether two geometries are equal after applying a normalization process, based on their Well-Known Text (WKT) representations. Normalized equality means the geometries are structurally and spatially identical after standardizing their internal representation (e.g., ordering of coordinates, ring orientation). The method returns 1 (true) if the first geometry is equal to the second, and 0 (false) otherwise.
+
+## ST_EqualsTopologically
+
+Synopsis
+
+```sql
+INTEGER ST_EqualsTopologically(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether two geometries are topologically equal, based on their Well-Known Text (WKT) representations. Two geometries are considered topologically equal if they represent the same spatial structure, regardless of differences in coordinate order or representation. The method returns 1 (true) if the first geometry is topologically equal to the second, and 0 (false) otherwise.
