@@ -50,10 +50,10 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - TEXT [ST_Point](#st_point)(REAL x, REAL y)
  - TEXT [ST_Reverse](#st_reverse)(TEXT wkt)
  - TEXT [ST_SetSRID](#st_setsrid)(TEXT wkt, int srid)
- - ST_SRID(wkt) => int
- - ST_SymmetricDifference(wkt, wkt) => wkt
- - ST_Touches(wkt, wkt) => int(1 = true, 0 = false)
- - ST_Union(wkt, wkt) => wkt
+ - INTEGER [ST_SRID](#st_srid)(TEXT wkt)
+ - TEXT [ST_SymmetricDifference](#st_symmetricdifference)(TEXT wkt, TEXT other_wkt)
+ - INTEGER [ST_Touches](#st_touches)(TEXT wkt, TEXT other_wkt)
+ - TEXT [ST_Union](#st_union)(TEXT wkt, TEXT other_wkt)
  - ST_Width(wkt) => double
  - ST_Within(wkt, wkt) => int(1 = true, 0 = false)
  - ST_X(wkt) => double
@@ -776,3 +776,101 @@ An integer representing the Spatial Reference System Identifier (e.g., 4326 for 
 Description
 
 Assigns a Spatial Reference System Identifier (SRID) to a geometry represented in Well-Known Text (WKT) format. The SRID defines the coordinate system and projection used for interpreting the geometry's coordinates. This method does not alter the geometry itself, only its spatial reference metadata.
+
+## ST_SRID
+
+Synopsis
+
+```sql
+INTEGER ST_SRID(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Retrieves the Spatial Reference System Identifier (SRID) from a geometry represented in Well-Known Text (WKT) format. The SRID defines the coordinate system and projection used to interpret the geometry's coordinates.
+
+## ST_SymmetricDifference
+
+Synopsis
+
+```sql
+TEXT ST_SymmetricDifference(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Computes the symmetric difference between two geometries provided in Well-Known Text (WKT) format. The symmetric difference is the set of points that belong to either geometry but not to both — essentially the non-overlapping portions of the two inputs.
+
+## ST_Touches
+
+Synopsis
+
+```sql
+INTEGER ST_Touches(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Determines whether two geometries touch at their boundaries but do not overlap in their interiors, based on their Well-Known Text (WKT) representations. This method returns 1 (true) if the geometries share at least one boundary point and their interiors do not intersect, and 0 (false) otherwise.
+
+## ST_Union
+
+Synopsis
+
+```sql
+TEXT ST_Union(TEXT wkt, TEXT other_wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+```sql
+TEXT other_wkt
+```
+
+Well-Known Text (WKT) representation of a secondary geometry.
+
+Description
+
+Computes the spatial union of two geometries provided in Well-Known Text (WKT) format. The union operation returns a geometry that represents all points from both input geometries, merging overlapping areas and combining disjoint parts into a single result.
