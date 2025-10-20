@@ -44,9 +44,10 @@ string? circle_buffer = db.ExecuteScalar<string>("SELECT ST_Buffer('POINT(10 10)
  - TEXT [ST_Intersection](#st_intersection)(TEXT wkt, TEXT other_wkt)
  - INTEGER [ST_Intersects](#st_intersects)(TEXT wkt, TEXT other_wkt)
  - INTEGER [ST_IsEmpty](#st_isempty)(TEXT wkt)
- - ST_IsRectangle(wkt) => int(1 = true, 0 = false)
- - ST_IsSimple(wkt) => int(1 = true, 0 = false)
- - ST_IsValid(wkt) => int(1 = true, 0 = false)
+ - INTEGER [ST_IsGeometry](#st_isgeometry)(TEXT wkt)
+ - INTEGER [ST_IsRectangle](#st_isrectangle)(TEXT wkt)
+ - INTEGER [ST_IsSimple](#st_issimple)(TEXT wkt)
+ - INTEGER [ST_IsValid](#st_isvalid)(TEXT wkt)
  - ST_Length(wkt) => double
  - ST_Point(x,y) => point_wkt
  - ST_Reverse(wkt) => wkt
@@ -612,3 +613,83 @@ Well-Known Text (WKT) representation of a geometry.
 Description
 
 Tests whether the set of points covered in this Geometry is empty. Note this test is for topological emptiness, not structural emptiness. A collection containing only empty elements is reported as empty.  The method returns 1 (true) if the geometry is empty, and 0 (false) otherwise.
+
+## ST_IsGeometry
+
+Synopsis
+
+```sql
+INTEGER ST_IsGeometry(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Tests whether the text supplied is a valid Well-Known Text (WKT) representation of a geometry. The method returns 1 (true) if the text is a valid WKT representation of geometry, and 0 (false) otherwise.
+
+## ST_IsRectangle
+
+Synopsis
+
+```sql
+INTEGER ST_IsRectangle(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Determines whether a given geometry, provided in Well-Known Text (WKT) format, represents a valid axis-aligned rectangle. This method checks for rectangular shape, closed polygon structure, and right-angle alignment. The method returns 1 (true) if the geometry is a rectangle, and 0 (false) otherwise.
+
+## ST_IsSimple
+
+Synopsis
+
+```sql
+INTEGER ST_IsSimple(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Tests whether a given geometry, provided in Well-Known Text (WKT) format, is simple. Geometry is simple if it has no points of self-tangency, self-intersection, or other anomalous points. The method returns 1 (true) if the geometry is simple, and 0 (false) otherwise.
+
+## ST_IsValid
+
+Synopsis
+
+```sql
+INTEGER ST_IsValid(TEXT wkt)
+```
+
+Parameters
+
+```sql
+TEXT wkt
+```
+
+Well-Known Text (WKT) representation of a geometry.
+
+Description
+
+Tests whether a given geometry, provided in Well-Known Text (WKT) format, is topologically valid according to the OGC SFS specification. The method returns 1 (true) if the geometry is valid, and 0 (false) otherwise.
