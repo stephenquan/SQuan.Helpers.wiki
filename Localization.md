@@ -14,7 +14,7 @@ For your .NET MAUI project create the neutral resource file in the format `<Full
 | BUTTON_CLICKED_1_TIME  | Clicked 1 time!                       |
 | BUTTON_CLICKED_N_TIMES | Clicked {0} times!                    |
 
-The for each language, create localized resource files in the format `<FullTypeName><.Locale>.resx` (e.g. AppStrings.fr.resx, AppStrings.de.resx and AppStrings.zh.resx). In Visual Studio, this is a manual process, which means, you will need to supply the translations for each locale you wish to support. There are some tools such as ResXManager that can simplify this process.
+The for each language, create localized resource files in the format `<FullTypeName><.Locale>.resx` (e.g. to add translations for French, German and Chinese, you will need to create AppStrings.fr.resx, AppStrings.de.resx and AppStrings.zh.resx respectively). In Visual Studio, this is a manual process, which means, you will need to supply the translation strings for each locale you wish to support. There are some tools such as ResXManager that can automated this process using 3rd-party APIs some of which may require an API key to access.
 
 #### Add SQuan.Helpers.Localization NuGet package
 
