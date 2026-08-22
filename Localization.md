@@ -29,7 +29,8 @@ To use the NuGet Package Manager to install the SQuan.Helpers.Localization packa
 LocalizationManager will need you to set the LocalizationProvider to perform string lookups. You can do this by using your ResourceManager's GetString function, for example:
 
 ```c#
-LocalizationManager.Current.LocalizationProvider = AppStrings.ResourceManager.GetString;
+LocalizationManager.Current.LocalizationProvider
+    = AppStrings.ResourceManager.GetString;
 ```
 
 * Since: As of SQuan.Helpers.Localization 10.0.102
